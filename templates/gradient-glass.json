@@ -1,0 +1,13 @@
+{
+  "id": "gradient-glass",
+  "name": "Gradient Glass",
+  "labels": [
+    {
+      "id": "pill",
+      "name": "Pill label",
+      "default": "CURATED THOUGHT"
+    }
+  ],
+  "html": "<div class=\"frame\"><div class=\"orb orb-a\"></div><div class=\"orb orb-b\"></div><div class=\"card\"><div class=\"pill\">{{label:pill}}</div><h1>{{title}}</h1><p>{{body}}</p></div></div>",
+  "css": ".frame{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:var(--padding);box-sizing:border-box;background:linear-gradient(135deg,#312e81,#7c3aed 48%,#ec4899);color:var(--text);text-align:var(--align);overflow:hidden}.orb{position:absolute;border-radius:50%;filter:blur(45px);opacity:.55}.orb-a{width:42%;aspect-ratio:1;left:-10%;top:-12%;background:#22d3ee}.orb-b{width:48%;aspect-ratio:1;right:-12%;bottom:-18%;background:#fb7185}.card{position:relative;width:84%;padding:7%;border:1px solid rgba(255,255,255,.28);border-radius:32px;background:rgba(255,255,255,.13);box-shadow:0 25px 70px rgba(17,24,39,.28);backdrop-filter:blur(18px)}.pill{display:inline-block;padding:.55em 1em;border:1px solid rgba(255,255,255,.35);border-radius:999px;font:.55em var(--font);letter-spacing:.12em}.card h1{margin:.6em 0 .35em;font:800 1.55em var(--font);line-height:1.02}.card p{margin:0;font:400 1em var(--font);line-height:1.48;white-space:pre-wrap}"
+}

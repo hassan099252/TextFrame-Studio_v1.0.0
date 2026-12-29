@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TextFrame Studio</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">TF</span><div><strong>TextFrame Studio</strong><small>Social canvas designer</small></div></div>
+    <div class="top-actions"><span class="status-dot"></span><span>Offline workspace</span></div>
+  </header>
+
+  <main class="workspace">
+    <aside class="controls">
+      <section class="panel-section">
+        <div class="section-heading"><span>01</span><h2>Content</h2></div>
+        <label>Title <input id="title" type="text" value="Make every word count." maxlength="180"></label>
+        <label>Text <textarea id="body" rows="5" maxlength="2400">Turn a simple idea into a frame made to stop the scroll.</textarea></label>
+        <details id="templateLabelsSection" class="label-section">
+          <summary><span>Template Labels</span><small id="labelSummary">No extra labels</small></summary>
+          <div class="label-actions">
+            <label class="check-row"><input id="showTemplateLabels" type="checkbox" checked> Show extra labels</label>
+            <button id="resetLabels" type="button" class="text-button">Reset labels</button>
+          </div>
+          <div id="templateLabelInputs"></div>
+        </details>
+      </section>
+
+      <section class="panel-section">
+        <div class="section-heading"><span>02</span><h2>Canvas</h2></div>
+        <label>Size preset
+          <select id="sizePreset">
+            <option value="1920x1080">YouTube Thumbnail / Video — 1920×1080</option>
+            <option value="1080x1920">YouTube Shorts / Reels / TikTok — 1080×1920</option>
+            <option value="1080x1080">Instagram Post — 1080×1080</option>
+            <option value="1080x1350">Instagram Portrait — 1080×1350</option>
+            <option value="custom">Custom size</option>
+          </select>
+        </label>
+        <div class="size-row"><label>Width <input id="width" type="number" min="320" max="4096" value="1920"></label><label>Height <input id="height" type="number" min="320" max="4096" value="1080"></label></div>
+      </section>
+
+      <section class="panel-section">
+        <div class="section-heading"><span>03</span><h2>Template</h2><button id="addTemplate" class="text-button">+ Add New</button></div>
+        <div id="templateGrid" class="template-grid"></div>
+      </section>
+
+      <section class="panel-section">
+        <div class="section-heading"><span>04</span><h2>Style</h2></div>
+        <div class="style-row">
+          <label>Font<select id="fontFamily"><option value="Arial, sans-serif">Arial</option><option value="'Segoe UI', sans-serif">Segoe UI</option><option value="Georgia, serif">Georgia</option><option value="'Trebuchet MS', sans-serif">Trebuchet</option><option value="'Courier New', monospace">Courier New</option></select></label>
+          <label>Size <input id="fontSize" type="range" min="22" max="120" value="64"></label>
+        </div>
+        <div class="style-row">
+          <label>Text color <input id="textColor" type="color" value="#ffffff"></label>
+          <label>Background <input id="backgroundColor" type="color" value="#09090b"></label>
+        </div>
+        <div class="style-row">
+          <label>Alignment<select id="alignment"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></label>
+          <label>Padding <input id="padding" type="range" min="24" max="180" value="72"></label>
+        </div>
+      </section>
+      <section class="panel-section export-settings">
+        <div class="section-heading"><span>05</span><h2>Export</h2></div>
+        <label>Output folder <input id="outputDirectory" type="text" placeholder="Default: project exports folder"></label>
+        <label class="check-row"><input id="saveAsDialog" type="checkbox"> Choose Save As location with PyWebView</label>
+      </section>
+      <button id="exportButton" class="export-button">Export PNG <span id="exportSize">1920 × 1080</span></button>
+      <button id="openExportsButton" class="secondary-button">Open exports folder</button>
+    </aside>
+
+    <section class="preview-area">
+      <div class="preview-header"><div><h1>Live Preview</h1><p>Exact 1:1 export dimensions · scaled for display</p></div><span id="dimensionBadge">1920 × 1080</span></div>
+      <div class="preview-stage" id="previewStage">
+        <div id="previewFrame" class="preview-frame"></div>
+      </div>
+      <div class="preview-footer"><span>PNG · RGB · High resolution</span><span id="aspectBadge">16:9</span></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <div id="templateModal" class="modal" hidden>
+    <div class="modal-card">
+      <div class="modal-title"><div><small>EXTEND THE STUDIO</small><h2>Add New Template</h2></div><button id="closeModal" aria-label="Close">×</button></div>
+      <label>Template name <input id="newTemplateName" placeholder="My Custom Template"></label>
+      <label>HTML snippet <small>Use {{title}} and {{body}}</small><textarea id="newTemplateHtml" rows="5" placeholder="<div class=&quot;frame&quot;>…</div>"></textarea></label>
+      <label>CSS snippet <textarea id="newTemplateCss" rows="8" placeholder=".frame { ... }"></textarea></label>
+      <label>Label slots <small>Optional JSON array: [{"id":"kicker","name":"Kicker","default":"NEW"}]</small><textarea id="newTemplateLabels" rows="4" placeholder="[]"></textarea></label>
+      <p id="modalError" class="error" hidden></p>
+      <button id="saveTemplate" class="export-button">Save Template</button>
+    </div>
+  </div>
+
+  <script src="/static/vendor/html2canvas.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

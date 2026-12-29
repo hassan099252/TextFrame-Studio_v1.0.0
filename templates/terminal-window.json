@@ -1,0 +1,18 @@
+{
+  "id": "terminal-window",
+  "name": "Terminal Window",
+  "labels": [
+    {
+      "id": "windowTitle",
+      "name": "Window title",
+      "default": "textframe — bash"
+    },
+    {
+      "id": "command",
+      "name": "Command line",
+      "default": "$ cat thought.txt"
+    }
+  ],
+  "html": "<div class=\"frame\"><div class=\"terminal\"><div class=\"bar\"><i></i><i></i><i></i><span>{{label:windowTitle}}</span></div><div class=\"screen\"><div class=\"prompt\">{{label:command}}</div><h1>{{title}}</h1><p>{{body}}</p><div class=\"cursor\">▌</div></div></div></div>",
+  "css": ".frame{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:var(--padding);box-sizing:border-box;background:var(--background);color:var(--text);text-align:var(--align)}.terminal{width:90%;border-radius:18px;overflow:hidden;box-shadow:0 28px 80px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.16)}.bar{height:3.2em;padding:0 1.2em;display:flex;align-items:center;gap:.55em;background:#27272a;font:.6em monospace;color:#a1a1aa}.bar i{width:.75em;height:.75em;border-radius:50%;background:#ef4444}.bar i:nth-child(2){background:#eab308}.bar i:nth-child(3){background:#22c55e}.bar span{margin-left:1em}.screen{padding:7%;background:#09090b;font-family:monospace}.prompt{color:#4ade80;font:.34em monospace}.screen h1{margin:.55em 0;font:700 1.35em monospace}.screen p{margin:0;font:400 1em monospace;line-height:1.55;white-space:pre-wrap}.cursor{display:inline-block;color:#4ade80;animation:blink 1s step-end infinite}@keyframes blink{50%{opacity:0}}"
+}

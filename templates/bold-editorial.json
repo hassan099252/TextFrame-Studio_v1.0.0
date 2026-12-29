@@ -1,0 +1,13 @@
+{
+  "id": "bold-editorial",
+  "name": "Bold Editorial",
+  "labels": [
+    {
+      "id": "kicker",
+      "name": "Eyebrow / kicker",
+      "default": "THE BIG IDEA"
+    }
+  ],
+  "html": "<div class=\"frame\"><div class=\"accent\"></div><div class=\"content\"><div class=\"label\">{{label:kicker}}</div><h1>{{title}}</h1><p>{{body}}</p><div class=\"rule\"></div></div></div>",
+  "css": ".frame{position:relative;width:100%;height:100%;display:flex;align-items:center;padding:var(--padding);box-sizing:border-box;background:var(--background);color:var(--text);text-align:var(--align);overflow:hidden}.accent{position:absolute;left:0;top:0;width:1.8%;height:100%;background:#f97316}.content{width:88%;margin-left:3%}.label{font:800 .31em var(--font);letter-spacing:.22em;color:#f97316}.content h1{margin:.25em 0;font:900 1.8em var(--font);line-height:.93;letter-spacing:-.045em}.content p{margin:1.1em 0 0;font:500 1em var(--font);line-height:1.45;white-space:pre-wrap}.rule{width:24%;height:.12em;margin-top:1.5em;background:var(--text)}"
+}
